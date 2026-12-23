@@ -131,8 +131,7 @@ libstdc++ deadlock did not bite under sweep timing), Zelda_roth_US playable 55.0
 stale-/tmp fix cured its splash hang, not just music), supertux-wiz playable (its usual
 under-load side). The Caanoo Fenix stragglers moved 2-4fps -> 18.3-18.9fps: real, but
 6-job sweep contention still shaves them under the 20fps cutoff (solo they hold 25).
-The wave-4 tracker labels are STALE against this sweep until the clips/publish/issues
-pipeline is re-run.
+The tracker has since been re-published from the seventh sweep (compat repo 96feb0f).
 
 ## What fell in wave 5 (commits a8c73ec, 4d50210, cfff917, 67d4dcc)
 
@@ -324,7 +323,8 @@ pipeline is re-run.
      libs again (MAGICEYES_SDK is assets/sdk/GPH_SDK). The rebuilt shim carries every
      fakesdl fix since wave 3 (FreeSurface guard, palette blits). NOTE: the native
      engine's OABI titles run the firmware's REAL libSDL (rootfs-win keeps it on
-     purpose), so the shim payoff is on the qemu/Wiz path and /opt/shim staging: the
+     purpose), so the shim payoff is /opt/shim staging (the qemu-user backend, the
+     other path that used it, was retired in 597371e): the
      OpenBOR/pacmame/scummvm-alpha/Wiztern retest still needs the shim actually staged
      where those titles load it.
    - **supertux (Caanoo) is a different engine bug**: malloc sYSMALLOc top-chunk assertion
@@ -380,8 +380,6 @@ run_nas_sweep's staged layout does implicitly.
 - `/dev/accel`, `/dev/cx25874` (TV encoder), `/dev/graphics/fb0`: one title each.
 - chicken-puyopuyo host-fault-with-no-dump in the Scheme error path: reproduce by removing
   the staged libSDL_gfx.so.13 donor.
-- UQM hardware-scaled surfaces shear: MESG FIFO-source blits unimplemented; would fix UQM
-  and likely several `garbled-visuals` titles.
 - instead (Caanoo) glyphs draw as solid blocks: EABI shim TTF rendering gap.
 - FBIO_GET_BOARD_NUMBER (`_IOR('D',91)` on /dev/fb) is probed by Wiz Fenix titles; the whole
   GPH 'D' ioctl map is in assets/caanoo-ref/pollux_fb_ioctl.h if one ever matters.

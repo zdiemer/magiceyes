@@ -8,7 +8,8 @@ per-title rendering/audio bugs, a few feature gaps, and infra/packaging polish.
 
 - **Patissier — incorrect rendering (EABI, still on the shim).** Renders wrong / green screen via
   the EABI rootfs shim. The real-libSDL switch is OABI-only so far; EABI has no prebuilt real libSDL
-  (see `third_party/README.md` "EABI: deferred").
+  (the firmware is OABI), so converting it means building SDL from source for EABI or using Debian's
+  libsdl1.2 with `SDL_VIDEODRIVER=fbcon`, which pulls a heavy desktop dependency tree.
 
 ## Features / roadmap
 
